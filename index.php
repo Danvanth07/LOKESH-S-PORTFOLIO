@@ -327,7 +327,7 @@ $initialDataJson = json_encode($portfolioData, JSON_UNESCAPED_SLASHES | JSON_UNE
       <p class="section-subtitle">Academic milestones, continuous coursework, and technical training in Civil Engineering.</p>
 
       <div class="education-timeline">
-        <div v-for="(edu, eIdx) in portfolio?.education" :key="eIdx" class="education-card glass-panel" :class="{ 'featured': eIdx === 0 }">
+        <div v-for="(edu, eIdx) in portfolio?.education" :key="eIdx" class="education-card glass-panel" :class="{ 'featured': eIdx === 0, 'no-score': !edu.score }">
           
           <div class="edu-main-info">
             <h3>{{ edu.degree }}</h3>
@@ -351,9 +351,9 @@ $initialDataJson = json_encode($portfolioData, JSON_UNESCAPED_SLASHES | JSON_UNE
           </div>
 
           <!-- Score Badge -->
-          <div class="edu-score-badge">
+          <div v-if="edu.score" class="edu-score-badge">
             <div class="score-num">{{ edu.score }}</div>
-            <div class="score-label">{{ edu.scoreType }}</div>
+            <div v-if="edu.scoreType" class="score-label">{{ edu.scoreType }}</div>
           </div>
 
         </div>

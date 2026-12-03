@@ -791,6 +791,10 @@ button {
   overflow: hidden;
 }
 
+.education-card.no-score {
+  grid-template-columns: 1fr;
+}
+
 .education-card.featured::after {
   content: '';
   position: absolute;
